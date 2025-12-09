@@ -308,9 +308,18 @@ def plot_layer(layer):
     plt.tight_layout()
     plt.show()
 
+# Create a red-white-green colormap
+from matplotlib.colors import LinearSegmentedColormap
+rwg = LinearSegmentedColormap.from_list("rwg", ["red", "white", "green"])
+
+# Create a purple-red-white-green-blue colormap
+prwgb = LinearSegmentedColormap.from_list(
+    "prwgb", ["purple", "red", "white", "green", "blue"])
+
+
 # Plot heatmap of a matrix
-def _show_matrix(matrix, title='Matrix Heatmap', xlabel='Input', ylabel='Output'):
-    sns.heatmap(matrix, cmap='bwr', center=0)
+def _show_matrix(matrix, title='Matrix Heatmap', xlabel='Input', ylabel='Output', color=rwg):
+    sns.heatmap(matrix, cmap=color, center=0)
     plt.title(title)
     plt.xlabel(xlabel)
     plt.ylabel(ylabel)
@@ -457,6 +466,7 @@ def _ouptupt_featuere_contur_plot(trainer, ouptput_feature, text=True):
 
     
     contour = plt.contourf(X.cpu(), Y.cpu(), Z.cpu(), levels=50, cmap='viridis') 
+    plt.contour(X.cpu(), Y.cpu(), Z.cpu(), levels=50, colors='black', linewidths=0.2)
 
     plt.colorbar(contour)
     if text:
